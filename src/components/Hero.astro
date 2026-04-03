@@ -1,0 +1,57 @@
+---
+interface Props {
+	name: string;
+	tagline: string;
+}
+
+const { name, tagline } = Astro.props;
+---
+<section class="hero dot-grid-subtle">
+	<div class="container hero__inner">
+		<h1 class="hero__name">{name}</h1>
+		<p class="hero__tagline">{tagline}</p>
+		<div class="hero__accent"></div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding: var(--space-4xl) 0;
+		min-height: 60vh;
+		display: flex;
+		align-items: flex-end;
+	}
+
+	.hero__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+	}
+
+	.hero__name {
+		font-family: var(--font-display);
+		font-size: clamp(48px, 10vw, var(--display-xl));
+		font-weight: 700;
+		line-height: var(--lh-display);
+		letter-spacing: var(--ls-display);
+		color: var(--text-display);
+	}
+
+	.hero__tagline {
+		font-family: var(--font-mono);
+		font-size: var(--label);
+		line-height: var(--lh-label);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		color: var(--text-secondary);
+		max-width: 400px;
+	}
+
+	.hero__accent {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--accent);
+		margin-top: var(--space-sm);
+	}
+</style>

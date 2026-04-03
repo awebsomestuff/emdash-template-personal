@@ -1,0 +1,97 @@
+---
+import { Image } from "emdash/ui";
+
+interface Props {
+	slug: string;
+	title: string;
+	year?: string;
+	techStack?: string;
+	featuredImage?: { id?: string; src?: string; alt?: string; width?: number; height?: number };
+}
+
+const { slug, title, year, techStack, featuredImage } = Astro.props;
+const techs = techStack ? techStack.split(",").map((t) => t.trim()) : [];
+---
+<a href={`/projects/${slug}`} class="project-card">
+	{featuredImage?.src && (
+		<div class="project-card__image">
+			<Image image={featuredImage} />
+		</div>
+	)}
+	<div class="project-card__body">
+		<div class="project-card__meta">
+			{year && <span class="label">{year}</span>}
+		</div>
+		<h3 class="project-card__title">{title}</h3>
+		{techs.length > 0 && (
+			<div class="project-card__techs">
+				{techs.slice(0, 3).map((t) => (
+					<span class="label">{t}</span>
+				))}
+			</div>
+		)}
+	</div>
+</a>
+
+<style>
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		overflow: hidden;
+		transition: border-color var(--duration-transition) var(--ease);
+		text-decoration: none;
+	}
+
+	.project-card:hover {
+		border-color: var(--text-secondary);
+	}
+
+	.project-card__image {
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		background: var(--surface);
+	}
+
+	.project-card__image :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: opacity var(--duration-transition) var(--ease);
+	}
+
+	.project-card:hover .project-card__image :global(img) {
+		opacity: 0.85;
+	}
+
+	.project-card__body {
+		padding: var(--space-md) var(--space-lg);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+	}
+
+	.project-card__meta {
+		display: flex;
+		gap: var(--space-sm);
+	}
+
+	.project-card__title {
+		font-family: var(--font-body);
+		font-size: var(--subheading);
+		font-weight: 500;
+		color: var(--text-display);
+		line-height: 1.3;
+	}
+
+	.project-card__techs {
+		display: flex;
+		gap: var(--space-md);
+		margin-top: var(--space-xs);
+	}
+
+	.project-card__techs .label {
+		color: var(--text-disabled);
+	}
+</style>

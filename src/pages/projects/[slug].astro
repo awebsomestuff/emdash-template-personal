@@ -1,0 +1,134 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+
+const { slug } = Astro.params;
+if (!slug) return Astro.redirect("/404");
+
+const { entry: project, cacheHint } = await getEmDashEntry("projects", slug);
+if (!project) return Astro.redirect("/404");
+
+Astro.cache.set(cacheHint);
+
+const seo = getSeoMeta(project, {
+	siteTitle: "Alex Chen",
+	siteUrl: Astro.url.origin,
+	path: `/projects/${slug}`,
+});
+
+const techs = project.data.tech_stack ? project.data.tech_stack.split(",").map((t: string) => t.trim()) : [];
+---
+<Base
+	title={seo.title}
+	description={seo.description}
+	content={{ collection: "projects", id: project.data.id, slug }}
+>
+	<article class="project container">
+		<header class="project__header">
+			{project.data.year && (
+				<span class="label">{project.data.year}</span>
+			)}
+			<h1 class="project__title" {...project.edit.title}>{project.data.title}</h1>
+
+			{techs.length > 0 && (
+				<div class="project__techs">
+					{techs.map((t: string) => (
+						<span class="tag">{t}</span>
+					))}
+				</div>
+			)}
+
+			<div class="project__links">
+				{project.data.project_url && (
+					<a href={project.data.project_url} target="_blank" rel="noopener" class="btn btn-secondary">
+						VIEW PROJECT
+					</a>
+				)}
+				{project.data.github_url && (
+					<a href={project.data.github_url} target="_blank" rel="noopener" class="btn btn-ghost">
+						GITHUB
+					</a>
+				)}
+			</div>
+		</header>
+
+		{project.data.featured_image?.src && (
+			<div class="project__image" {...project.edit.featured_image}>
+				<Image image={project.data.featured_image} />
+			</div>
+		)}
+
+		{project.data.description && (
+			<div class="project__body">
+				<p class="project__desc">{project.data.description}</p>
+			</div>
+		)}
+
+		<a href="/#work" class="btn btn-ghost project__back">&larr; BACK TO WORK</a>
+	</article>
+</Base>
+
+<style>
+	.project {
+		padding-top: var(--space-4xl);
+		padding-bottom: var(--space-4xl);
+	}
+
+	.project__header {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+		margin-bottom: var(--space-2xl);
+	}
+
+	.project__title {
+		font-family: var(--font-body);
+		font-size: var(--display-md);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: var(--ls-display);
+		color: var(--text-display);
+	}
+
+	.project__techs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-sm);
+		margin-top: var(--space-sm);
+	}
+
+	.project__links {
+		display: flex;
+		gap: var(--space-md);
+		margin-top: var(--space-md);
+	}
+
+	.project__image {
+		border-radius: 12px;
+		overflow: hidden;
+		margin-bottom: var(--space-2xl);
+		border: 1px solid var(--border);
+	}
+
+	.project__image :global(img) {
+		width: 100%;
+		display: block;
+	}
+
+	.project__body {
+		max-width: 640px;
+		margin-bottom: var(--space-2xl);
+	}
+
+	.project__desc {
+		font-size: var(--subheading);
+		line-height: 1.6;
+		color: var(--text-primary);
+	}
+
+	.project__back {
+		display: inline-flex;
+		margin-top: var(--space-xl);
+	}
+</style>

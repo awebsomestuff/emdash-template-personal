@@ -1,0 +1,117 @@
+---
+import { getEmDashCollection, getEmDashEntry, getSiteSettings, getEntryTerms } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Timeline from "../components/Timeline.astro";
+import SkillTags from "../components/SkillTags.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ContactInfo from "../components/ContactInfo.astro";
+
+const settings = await getSiteSettings();
+
+const { entries: experiences, cacheHint: expCache } = await getEmDashCollection("experiences", {
+	orderBy: { created_at: "asc" },
+});
+
+const { entries: skills, cacheHint: skillsCache } = await getEmDashCollection("skills");
+
+const { entries: projects, cacheHint: projCache } = await getEmDashCollection("projects", {
+	orderBy: { created_at: "desc" },
+});
+
+const { entry: aboutPage, cacheHint: aboutCache } = await getEmDashEntry("pages", "about");
+
+// Build skill -> category terms map
+const skillCategories = new Map();
+for (const skill of skills) {
+	const terms = await getEntryTerms("skills", skill.data.id, "skill_category");
+	skillCategories.set(skill.data.id, terms);
+}
+
+// Merge cache hints
+Astro.cache.set(expCache);
+Astro.cache.set(skillsCache);
+Astro.cache.set(projCache);
+Astro.cache.set(aboutCache);
+
+// Sort experiences: current first, then by created_at
+const sortedExperiences = [...experiences].sort((a, b) => {
+	if (a.data.is_current && !b.data.is_current) return -1;
+	if (!a.data.is_current && b.data.is_current) return 1;
+	return 0;
+});
+---
+<Base title={settings.title || "Personal"} description={settings.tagline}>
+	<Hero name={settings.title || "ALEX CHEN"} tagline={settings.tagline || ""} />
+
+	{/* About Section */}
+	{aboutPage && (
+		<section class="about section">
+			<div class="container">
+				<h2 class="label about__heading">ABOUT</h2>
+				<div class="about__content prose">
+					<PortableText value={aboutPage.data.content} />
+				</div>
+			</div>
+		</section>
+	)}
+
+	{/* Experience Timeline */}
+	{sortedExperiences.length > 0 && (
+		<Timeline experiences={sortedExperiences} />
+	)}
+
+	{/* Skills */}
+	{skills.length > 0 && (
+		<SkillTags skills={skills} categories={skillCategories} />
+	)}
+
+	{/* Projects */}
+	{projects.length > 0 && (
+		<section class="projects section" id="work">
+			<div class="container">
+				<h2 class="label projects__heading">SELECTED WORK</h2>
+				<div class="projects__grid">
+					{projects.map((project) => (
+						<ProjectCard
+							slug={project.id}
+							title={project.data.title}
+							year={project.data.year}
+							techStack={project.data.tech_stack}
+							featuredImage={project.data.featured_image}
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+
+	{/* Contact */}
+	<ContactInfo
+		email="alex@alexchen.dev"
+		github="alexchen"
+		linkedin="alexchen"
+		twitter="alexchendev"
+	/>
+</Base>
+
+<style>
+	.about__heading {
+		margin-bottom: var(--space-xl);
+	}
+
+	.about__content {
+		max-width: 640px;
+	}
+
+	.projects__heading {
+		margin-bottom: var(--space-2xl);
+	}
+
+	.projects__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+		gap: var(--space-lg);
+	}
+</style>

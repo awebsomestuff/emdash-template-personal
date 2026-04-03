@@ -1,0 +1,364 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Personal",
+		"description": "A minimalist personal portfolio and CV template with Nothing Design system aesthetics.",
+		"author": "EmDash Templates"
+	},
+	"settings": {
+		"title": "ALEX CHEN",
+		"tagline": "FULL-STACK DEVELOPER & DESIGN ENGINEER"
+	},
+	"collections": [
+		{
+			"slug": "experiences",
+			"label": "Experiences",
+			"labelSingular": "Experience",
+			"supports": [],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "company", "label": "Company", "type": "string", "required": true },
+				{ "slug": "period", "label": "Period", "type": "string" },
+				{ "slug": "description", "label": "Description", "type": "text" },
+				{ "slug": "is_current", "label": "Current Position", "type": "boolean" }
+			]
+		},
+		{
+			"slug": "skills",
+			"label": "Skills",
+			"labelSingular": "Skill",
+			"supports": [],
+			"fields": [
+				{ "slug": "name", "label": "Name", "type": "string", "required": true },
+				{ "slug": "level", "label": "Level", "type": "string" }
+			]
+		},
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"supports": ["search", "seo"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Description", "type": "text", "searchable": true },
+				{ "slug": "featured_image", "label": "Featured Image", "type": "image" },
+				{ "slug": "tech_stack", "label": "Tech Stack", "type": "text" },
+				{ "slug": "project_url", "label": "Project URL", "type": "string" },
+				{ "slug": "github_url", "label": "GitHub URL", "type": "string" },
+				{ "slug": "year", "label": "Year", "type": "string" }
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": ["drafts", "revisions", "search", "seo"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "content", "label": "Content", "type": "portableText", "searchable": true }
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "skill_category",
+			"label": "Skill Categories",
+			"labelSingular": "Skill Category",
+			"hierarchical": false,
+			"collections": ["skills"],
+			"terms": [
+				{ "slug": "frontend", "label": "Frontend" },
+				{ "slug": "backend", "label": "Backend" },
+				{ "slug": "design", "label": "Design" },
+				{ "slug": "tools", "label": "Tools" }
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{ "type": "custom", "label": "HOME", "url": "/" },
+				{ "type": "custom", "label": "WORK", "url": "/#work" },
+				{ "type": "custom", "label": "ABOUT", "url": "/pages/about" }
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "footer",
+			"label": "Footer",
+			"description": "Footer widget area",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [{ "_type": "span", "text": "Personal portfolio built with EmDash CMS and the Nothing Design system." }]
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"experiences": [
+			{
+				"id": "exp-1",
+				"slug": "senior-frontend-engineer-vercel",
+				"status": "published",
+				"data": {
+					"title": "Senior Frontend Engineer",
+					"company": "Vercel",
+					"period": "2023 – Present",
+					"description": "Leading the design system team. Building component libraries and developer tooling for Next.js applications at scale.",
+					"is_current": true
+				}
+			},
+			{
+				"id": "exp-2",
+				"slug": "full-stack-developer-stripe",
+				"status": "published",
+				"data": {
+					"title": "Full-Stack Developer",
+					"company": "Stripe",
+					"period": "2021 – 2023",
+					"description": "Built payment dashboard interfaces and internal tools. Reduced checkout latency by 40% through edge-optimized rendering.",
+					"is_current": false
+				}
+			},
+			{
+				"id": "exp-3",
+				"slug": "frontend-engineer-figma",
+				"status": "published",
+				"data": {
+					"title": "Frontend Engineer",
+					"company": "Figma",
+					"period": "2019 – 2021",
+					"description": "Worked on the real-time collaboration engine and plugin API. Shipped the auto-layout v2 feature.",
+					"is_current": false
+				}
+			},
+			{
+				"id": "exp-4",
+				"slug": "junior-developer-shopify",
+				"status": "published",
+				"data": {
+					"title": "Junior Developer",
+					"company": "Shopify",
+					"period": "2017 – 2019",
+					"description": "Built storefront themes and contributed to the Polaris design system. First introduction to large-scale React applications.",
+					"is_current": false
+				}
+			},
+			{
+				"id": "exp-5",
+				"slug": "engineering-intern-github",
+				"status": "published",
+				"data": {
+					"title": "Engineering Intern",
+					"company": "GitHub",
+					"period": "2016 – 2017",
+					"description": "Summer internship on the pull request review team. Built prototype for inline code suggestions.",
+					"is_current": false
+				}
+			}
+		],
+		"skills": [
+			{
+				"id": "skill-react",
+				"slug": "react",
+				"status": "published",
+				"data": { "name": "React", "level": "expert" },
+				"taxonomies": { "skill_category": ["frontend"] }
+			},
+			{
+				"id": "skill-typescript",
+				"slug": "typescript",
+				"status": "published",
+				"data": { "name": "TypeScript", "level": "expert" },
+				"taxonomies": { "skill_category": ["frontend"] }
+			},
+			{
+				"id": "skill-nextjs",
+				"slug": "nextjs",
+				"status": "published",
+				"data": { "name": "Next.js", "level": "expert" },
+				"taxonomies": { "skill_category": ["frontend"] }
+			},
+			{
+				"id": "skill-nodejs",
+				"slug": "nodejs",
+				"status": "published",
+				"data": { "name": "Node.js", "level": "advanced" },
+				"taxonomies": { "skill_category": ["backend"] }
+			},
+			{
+				"id": "skill-python",
+				"slug": "python",
+				"status": "published",
+				"data": { "name": "Python", "level": "advanced" },
+				"taxonomies": { "skill_category": ["backend"] }
+			},
+			{
+				"id": "skill-go",
+				"slug": "go",
+				"status": "published",
+				"data": { "name": "Go", "level": "intermediate" },
+				"taxonomies": { "skill_category": ["backend"] }
+			},
+			{
+				"id": "skill-postgresql",
+				"slug": "postgresql",
+				"status": "published",
+				"data": { "name": "PostgreSQL", "level": "advanced" },
+				"taxonomies": { "skill_category": ["backend"] }
+			},
+			{
+				"id": "skill-figma",
+				"slug": "figma",
+				"status": "published",
+				"data": { "name": "Figma", "level": "advanced" },
+				"taxonomies": { "skill_category": ["design"] }
+			},
+			{
+				"id": "skill-docker",
+				"slug": "docker",
+				"status": "published",
+				"data": { "name": "Docker", "level": "advanced" },
+				"taxonomies": { "skill_category": ["tools"] }
+			},
+			{
+				"id": "skill-aws",
+				"slug": "aws",
+				"status": "published",
+				"data": { "name": "AWS", "level": "intermediate" },
+				"taxonomies": { "skill_category": ["tools"] }
+			}
+		],
+		"projects": [
+			{
+				"id": "proj-1",
+				"slug": "pulse-analytics",
+				"status": "published",
+				"data": {
+					"title": "Pulse Analytics",
+					"description": "A real-time analytics dashboard for SaaS products. Built with React, D3.js, and WebSockets for live data visualization. Features custom chart components, anomaly detection alerts, and exportable reports.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=800&fit=crop",
+							"alt": "Analytics dashboard with charts and data visualizations",
+							"filename": "pulse-analytics.jpg"
+						}
+					},
+					"tech_stack": "React, D3.js, WebSockets, Node.js",
+					"project_url": "https://pulse-analytics.dev",
+					"github_url": "https://github.com/alexchen/pulse",
+					"year": "2024"
+				}
+			},
+			{
+				"id": "proj-2",
+				"slug": "terracli",
+				"status": "published",
+				"data": {
+					"title": "TerraCLI",
+					"description": "A developer-friendly CLI tool for managing cloud infrastructure. Supports AWS, GCP, and Azure with a unified interface. Written in Go with interactive prompts and YAML configuration.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=1200&h=800&fit=crop",
+							"alt": "Terminal window with code on dark background",
+							"filename": "terracli.jpg"
+						}
+					},
+					"tech_stack": "Go, Cobra, YAML, AWS SDK",
+					"github_url": "https://github.com/alexchen/terracli",
+					"year": "2023"
+				}
+			},
+			{
+				"id": "proj-3",
+				"slug": "void-design-system",
+				"status": "published",
+				"data": {
+					"title": "Void Design System",
+					"description": "A minimal, accessible design system for React applications. Features 40+ components, dark mode support, and comprehensive Storybook documentation. Used by 3 production applications.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&h=800&fit=crop",
+							"alt": "Abstract geometric shapes in dark tones",
+							"filename": "void-design-system.jpg"
+						}
+					},
+					"tech_stack": "React, TypeScript, Storybook, CSS Variables",
+					"project_url": "https://void-ds.dev",
+					"github_url": "https://github.com/alexchen/void-ds",
+					"year": "2023"
+				}
+			},
+			{
+				"id": "proj-4",
+				"slug": "cartflow",
+				"status": "published",
+				"data": {
+					"title": "CartFlow",
+					"description": "A headless e-commerce checkout experience optimized for conversion. Server-rendered with edge caching, A/B testing built in, and sub-200ms time to interactive globally.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=800&fit=crop",
+							"alt": "Modern e-commerce interface on laptop screen",
+							"filename": "cartflow.jpg"
+						}
+					},
+					"tech_stack": "Next.js, Stripe, Cloudflare Workers, PostgreSQL",
+					"project_url": "https://cartflow.io",
+					"year": "2022"
+				}
+			},
+			{
+				"id": "proj-5",
+				"slug": "gridsnap",
+				"status": "published",
+				"data": {
+					"title": "GridSnap",
+					"description": "An open-source CSS grid layout generator and visualizer. Drag-and-drop interface for creating complex grid layouts with real-time code output. Used by 12k+ developers monthly.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=1200&h=800&fit=crop",
+							"alt": "Grid layout design on screen",
+							"filename": "gridsnap.jpg"
+						}
+					},
+					"tech_stack": "TypeScript, Canvas API, CSS Grid",
+					"project_url": "https://gridsnap.dev",
+					"github_url": "https://github.com/alexchen/gridsnap",
+					"year": "2022"
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{ "_type": "block", "style": "normal", "children": [{ "_type": "span", "text": "I'm a full-stack developer and design engineer based in San Francisco. I build interfaces that are fast, accessible, and quietly beautiful. My work sits at the intersection of engineering precision and design sensibility — I believe the best software feels invisible." }] },
+						{ "_type": "block", "style": "normal", "children": [{ "_type": "span", "text": "Currently at Vercel, I lead the design system team where we build component libraries and developer tooling for Next.js applications at scale. Previously, I helped Stripe reduce checkout latency by 40% and shipped Figma's auto-layout v2 feature." }] },
+						{ "_type": "block", "style": "h2", "children": [{ "_type": "span", "text": "Approach" }] },
+						{ "_type": "block", "style": "normal", "children": [{ "_type": "span", "text": "I believe in subtractive design — removing everything that doesn't serve the user. Typography and spacing do the heavy lifting in my work. Color is an event, not a default. Every pixel should earn its place on the screen." }] },
+						{ "_type": "block", "style": "normal", "children": [{ "_type": "span", "text": "On the engineering side, I optimize for simplicity and performance. Edge computing, server-side rendering, and minimal client-side JavaScript are my defaults. I'd rather ship 10 lines of well-considered code than 100 lines of framework boilerplate." }] },
+						{ "_type": "block", "style": "h2", "children": [{ "_type": "span", "text": "Beyond Code" }] },
+						{ "_type": "block", "style": "normal", "children": [{ "_type": "span", "text": "When I'm not building software, I'm usually reading about industrial design, photography, or cooking. I collect mechanical keyboards, contribute to open-source projects on weekends, and occasionally write about the intersection of design and technology." }] }
+					]
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,98 @@
+---
+interface Props {
+	email?: string;
+	github?: string;
+	linkedin?: string;
+	twitter?: string;
+}
+
+const { email, github, linkedin, twitter } = Astro.props;
+---
+<section class="contact section" id="contact">
+	<div class="container">
+		<h2 class="label contact__heading">CONTACT</h2>
+		<div class="contact__links">
+			{email && (
+				<a href={`mailto:${email}`} class="contact__link">
+					<span class="contact__label">EMAIL</span>
+					<span class="contact__value">{email}</span>
+				</a>
+			)}
+			{github && (
+				<a href={`https://github.com/${github}`} target="_blank" rel="noopener" class="contact__link">
+					<span class="contact__label">GITHUB</span>
+					<span class="contact__value">@{github}</span>
+				</a>
+			)}
+			{linkedin && (
+				<a href={`https://linkedin.com/in/${linkedin}`} target="_blank" rel="noopener" class="contact__link">
+					<span class="contact__label">LINKEDIN</span>
+					<span class="contact__value">/in/{linkedin}</span>
+				</a>
+			)}
+			{twitter && (
+				<a href={`https://x.com/${twitter}`} target="_blank" rel="noopener" class="contact__link">
+					<span class="contact__label">X / TWITTER</span>
+					<span class="contact__value">@{twitter}</span>
+				</a>
+			)}
+		</div>
+	</div>
+</section>
+
+<style>
+	.contact__heading {
+		margin-bottom: var(--space-2xl);
+	}
+
+	.contact__links {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.contact__link {
+		display: grid;
+		grid-template-columns: 120px 1fr;
+		gap: var(--space-xl);
+		padding: var(--space-md) 0;
+		border-bottom: 1px solid var(--border);
+		text-decoration: none;
+		transition: all var(--duration-micro) var(--ease);
+	}
+
+	.contact__link:first-child {
+		border-top: 1px solid var(--border);
+	}
+
+	.contact__link:hover {
+		padding-left: var(--space-sm);
+	}
+
+	.contact__label {
+		font-family: var(--font-mono);
+		font-size: var(--label);
+		letter-spacing: var(--ls-label);
+		text-transform: uppercase;
+		color: var(--text-disabled);
+		padding-top: 3px;
+	}
+
+	.contact__value {
+		font-family: var(--font-mono);
+		font-size: var(--body);
+		color: var(--text-primary);
+		transition: color var(--duration-micro) var(--ease);
+	}
+
+	.contact__link:hover .contact__value {
+		color: var(--text-display);
+	}
+
+	@media (max-width: 480px) {
+		.contact__link {
+			grid-template-columns: 1fr;
+			gap: var(--space-2xs);
+		}
+	}
+</style>

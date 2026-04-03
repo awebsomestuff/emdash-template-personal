@@ -1,0 +1,79 @@
+---
+interface Skill {
+	id: string;
+	data: {
+		id: string;
+		name: string;
+		level?: string;
+	};
+}
+
+interface Term {
+	slug: string;
+	label: string;
+}
+
+interface Props {
+	skills: Skill[];
+	categories: Map<string, Term[]>;
+}
+
+const { skills, categories } = Astro.props;
+
+// Group skills by their category terms
+const categoryOrder = ["frontend", "backend", "design", "tools"];
+---
+<section class="skills section" id="skills">
+	<div class="container">
+		<h2 class="label skills__heading">SKILLS</h2>
+		<div class="skills__groups">
+			{categoryOrder.map((catSlug) => {
+				const catSkills = skills.filter((s) => {
+					const terms = categories.get(s.data.id);
+					return terms?.some((t) => t.slug === catSlug);
+				});
+				if (catSkills.length === 0) return null;
+				const catLabel = catSlug.toUpperCase();
+				return (
+					<div class="skills__group">
+						<h3 class="label skills__cat">{catLabel}</h3>
+						<div class="skills__tags">
+							{catSkills.map((skill) => (
+								<span class="tag">{skill.data.name}</span>
+							))}
+						</div>
+					</div>
+				);
+			})}
+		</div>
+	</div>
+</section>
+
+<style>
+	.skills__heading {
+		margin-bottom: var(--space-2xl);
+	}
+
+	.skills__groups {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: var(--space-2xl);
+	}
+
+	.skills__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+	}
+
+	.skills__cat {
+		font-size: var(--label);
+		color: var(--text-disabled);
+	}
+
+	.skills__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-sm);
+	}
+</style>

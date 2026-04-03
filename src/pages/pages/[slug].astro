@@ -1,0 +1,52 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+
+const { slug } = Astro.params;
+if (!slug) return Astro.redirect("/404");
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+if (!page) return Astro.redirect("/404");
+
+Astro.cache.set(cacheHint);
+
+const seo = getSeoMeta(page, {
+	siteTitle: "Alex Chen",
+	siteUrl: Astro.url.origin,
+	path: `/pages/${slug}`,
+});
+---
+<Base
+	title={seo.title}
+	description={seo.description}
+	content={{ collection: "pages", id: page.data.id, slug }}
+>
+	<article class="page container">
+		<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
+		<div class="page__content prose">
+			<PortableText value={page.data.content} />
+		</div>
+	</article>
+</Base>
+
+<style>
+	.page {
+		padding-top: var(--space-4xl);
+		padding-bottom: var(--space-4xl);
+	}
+
+	.page__title {
+		font-family: var(--font-body);
+		font-size: var(--display-md);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: var(--ls-display);
+		color: var(--text-display);
+		margin-bottom: var(--space-2xl);
+	}
+
+	.page__content {
+		max-width: 640px;
+	}
+</style>
